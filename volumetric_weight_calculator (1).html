@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volumetric Weight Calculator</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #000;
+            color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #000;
+            background-color: #fff;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="number"]:focus {
+            border-color: #007BFF;
+            outline: none;
+        }
+
+        button {
+            width: 48%;
+            padding: 12px;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin: 5px 1%;
+        }
+
+        #calculateButton {
+            background: #000;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        #calculateButton:hover {
+            background: #0056b3;
+        }
+
+        #clearButton {
+            background: #000;
+        }
+
+        #clearButton:hover {
+            background: #0056b3;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 20px;
+            color: #333333;
+            font-weight: bold;
+        }
+
+        .history {
+            margin-top: 20px;
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            max-height: 150px;
+            overflow-y: auto;
+            text-align: left;
+        }
+
+        .history h3 {
+            color: #000;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .history ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .history li {
+            margin: 5px 0;
+            font-size: 14px;
+            color: #333;
+        }
+
+        footer {
+            background-color: #000000;
+            color: #ffffff;
+            padding: 10px 0;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.5);
+            position: margin;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Volumetric Weight Calculator</h1>
+        <form id="calculatorForm">
+            <input type="number" id="length" placeholder="Enter Length (cm)" required>
+            <input type="number" id="width" placeholder="Enter Width (cm)" required>
+            <input type="number" id="height" placeholder="Enter Height (cm)" required>
+            <div>
+                <button type="button" id="calculateButton" onclick="calculateWeight()">Calculate</button>
+                <button type="button" id="clearButton" onclick="clearInputs()">Clear</button>
+            </div>
+        </form>
+
+        <div class="result" id="result"></div>
+
+        <div class="history" id="history">
+            <h3>Calculation History</h3>
+            <ul id="historyList"></ul>
+        </div>
+    </div>
+
+    <footer>Powered by TWS AIR INTERNATIONAL</footer>
+
+    <script>
+        let historyData = [];
+
+        function calculateWeight() {
+            const length = document.getElementById('length').value;
+            const width = document.getElementById('width').value;
+            const height = document.getElementById('height').value;
+
+            if (length && width && height) {
+                const volumetricWeight = (length * width * height) / 5000;
+                document.getElementById('result').innerText = `Volumetric Weight: ${volumetricWeight.toFixed(2)} KG`;
+
+                // Add to history
+                const entry = `L:${length}cm, W:${width}cm, H:${height}cm => ${volumetricWeight.toFixed(2)} KG`;
+                historyData.push(entry);
+                updateHistory();
+            } else {
+                document.getElementById('result').innerText = "Please fill in all fields.";
+            }
+        }
+
+        function clearInputs() {
+            document.getElementById('length').value = '';
+            document.getElementById('width').value = '';
+            document.getElementById('height').value = '';
+            document.getElementById('result').innerText = '';
+        }
+
+        function updateHistory() {
+            const historyList = document.getElementById('historyList');
+            historyList.innerHTML = '';
+            historyData.forEach(item => {
+                const li = document.createElement('li');
+                li.innerText = item;
+                historyList.appendChild(li);
+            });
+        }
+    </script>
+</body>
+</html>
